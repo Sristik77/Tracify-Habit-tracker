@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Trackify – Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg">
+  <div class="container center">
+    <div class="glass auth-card">
+      <h2 class="title-sm">Welcome back 👋</h2>
+      <p class="subtitle">Login to continue tracking your habits.</p>
+
+      <form id="loginForm">
+        <label>Email</label>
+        <input type="email" id="loginEmail" required placeholder="you@example.com">
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" required placeholder="••••••••">
+
+        <button type="submit" class="btn primary full">Login</button>
+      </form>
+
+      <p class="text-small">
+        Don’t have an account?
+        <a href="signup.html" class="link">Sign up</a>
+      </p>
+
+      <p id="loginMessage" class="text-small error"></p>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    // Attach login handler
+    setupLogin();
+  </script>
+</body>
+</html>

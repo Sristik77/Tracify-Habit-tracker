@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Trackify – Sign Up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg">
+  <div class="container center">
+    <div class="glass auth-card">
+      <h2 class="title-sm">Create your account ✨</h2>
+      <p class="subtitle">Start your habit journey today.</p>
+
+      <form id="signupForm">
+        <label>Name</label>
+        <input type="text" id="signupName" required placeholder="Your name">
+
+        <label>Email</label>
+        <input type="email" id="signupEmail" required placeholder="you@example.com">
+
+        <label>Password</label>
+        <input type="password" id="signupPassword" required placeholder="••••••••">
+
+        <button type="submit" class="btn primary full">Sign Up</button>
+      </form>
+
+      <p class="text-small">
+        Already have an account?
+        <a href="login.html" class="link">Login</a>
+      </p>
+
+      <p id="signupMessage" class="text-small error"></p>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="auth.js"></script>
+  <script>
+    setupSignup();
+  </script>
+</body>
+</html>

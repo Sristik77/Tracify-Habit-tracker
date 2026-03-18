@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Trackify – Welcome</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg">
+  <div class="container center">
+    <div class="glass card-hero">
+      <h1 class="title">Trackify</h1>
+      <p class="subtitle">Build habits, earn coins, stay consistent.</p>
+      <div class="btn-row">
+        <a href="login.html" class="btn primary">Login</a>
+        <a href="signup.html" class="btn ghost">Sign Up</a>
+      </div>
+
+      <!-- Analytics Preview -->
+      <div class="analytics-preview">
+        <h3 class="preview-title">Track Your Progress</h3>
+        <p class="preview-subtitle">Visualize your habit completion patterns</p>
+        <div class="chart-container">
+          <canvas id="previewChart"></canvas>
+        </div>
+        <p class="preview-note">Sign in to see your personalized analytics</p>
+      </div>
+
+      <div class="hero-stats">
+        <div class="small-card">
+          <span class="label">Coins</span>
+          <span class="value">💰 0</span>
+        </div>
+        <div class="small-card">
+          <span class="label">Habits</span>
+          <span class="value">3 templates</span>
+        </div>
+        <div class="small-card">
+          <span class="label">Skip Day</span>
+          <span class="value">Allowed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Preview analytics chart
+    document.addEventListener('DOMContentLoaded', function() {
+      const ctx = document.getElementById('previewChart');
+      if (ctx) {
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+              label: 'Completed Habits',
+              data: [3, 5, 2, 4, 6, 3, 5],
+              backgroundColor: [
+                'rgba(124, 58, 237, 0.7)',
+                'rgba(124, 58, 237, 0.6)',
+                'rgba(124, 58, 237, 0.5)',
+                'rgba(124, 58, 237, 0.4)',
+                'rgba(124, 58, 237, 0.3)',
+                'rgba(124, 58, 237, 0.2)',
+                'rgba(124, 58, 237, 0.1)'
+              ],
+              borderColor: [
+                'rgba(124, 58, 237, 1)',
+                'rgba(124, 58, 237, 1)',
+                'rgba(124, 58, 237, 1)',
+                'rgba(124, 58, 237, 1)',
+                'rgba(124, 58, 237, 1)',
+                'rgba(124, 58, 237, 1)',
+                'rgba(124, 58, 237, 1)'
+              ],
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  precision: 0,
+                  color: '#9ca3af'
+                },
+                grid: {
+                  color: 'rgba(148, 163, 184, 0.1)'
+                }
+              },
+              x: {
+                grid: {
+                  display: false
+                },
+                ticks: {
+                  color: '#9ca3af'
+                }
+              }
+            },
+            plugins: {
+              legend: {
+                labels: {
+                  color: '#e5e7eb'
+                }
+              }
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

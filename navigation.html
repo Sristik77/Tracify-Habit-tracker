@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Trackify – Navigation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg">
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="title">Trackify Analytics</h1>
+        <div class="user-info">
+          <span id="userEmail"></span>
+          <a href="dashboard.html" class="btn ghost small">Back to Dashboard</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Analytics Section -->
+    <section class="section">
+      <h2 class="section-title">Habit Analytics</h2>
+      <div class="chart-container">
+        <canvas id="analyticsChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Stats Summary -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="label">Total Habits</span>
+        <span id="totalHabits" class="value">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">Current Streak</span>
+        <span id="currentStreak" class="value">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="label">Best Streak</span>
+        <span id="bestStreak" class="value">0</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="navigation.js"></script>
+</body>
+</html>
